@@ -1,5 +1,5 @@
-import { test, expect } from '../fixtures/pageFixtures.js';
-import { logStep } from '../utils/helpers.js';
+import { test, expect } from '../../fixtures/pageFixtures.js';
+import { logStep } from '../../utils/helpers.js';
 
 test.describe('Luthflight - Home Page Tests', () => {
   test.beforeEach(async ({ homePage }) => {

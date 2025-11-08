@@ -1,6 +1,6 @@
-import { test, expect } from '../fixtures/pageFixtures.js';
-import { sampleFlightData, getFutureDate } from '../utils/testData.js';
-import { logStep } from '../utils/helpers.js';
+import { test, expect } from '../../fixtures/pageFixtures.js';
+import { sampleFlightData, getFutureDate } from '../../utils/testData.js';
+import { logStep } from '../../utils/helpers.js';
 
 test.describe('Luthflight - Flight Search Tests', () => {
   test.beforeEach(async ({ homePage }) => {
