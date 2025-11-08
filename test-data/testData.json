@@ -1,0 +1,71 @@
+{
+  "users": [
+    {
+      "email": "test.user1@example.com",
+      "password": "TestPassword123!",
+      "name": "Test User 1"
+    },
+    {
+      "email": "test.user2@example.com",
+      "password": "TestPassword456!",
+      "name": "Test User 2"
+    }
+  ],
+  "flights": [
+    {
+      "from": "Jakarta",
+      "to": "Bali",
+      "departureDate": "2024-12-01",
+      "returnDate": "2024-12-07",
+      "passengers": 2
+    },
+    {
+      "from": "Surabaya",
+      "to": "Medan",
+      "departureDate": "2024-12-15",
+      "returnDate": "2024-12-20",
+      "passengers": 1
+    },
+    {
+      "from": "Bandung",
+      "to": "Yogyakarta",
+      "departureDate": "2024-12-10",
+      "returnDate": "2024-12-12",
+      "passengers": 4
+    }
+  ],
+  "cities": [
+    "Jakarta",
+    "Bali",
+    "Surabaya",
+    "Medan",
+    "Bandung",
+    "Yogyakarta",
+    "Makassar",
+    "Semarang",
+    "Palembang",
+    "Denpasar"
+  ],
+  "airports": [
+    {
+      "code": "CGK",
+      "name": "Soekarno-Hatta International Airport",
+      "city": "Jakarta"
+    },
+    {
+      "code": "DPS",
+      "name": "Ngurah Rai International Airport",
+      "city": "Bali"
+    },
+    {
+      "code": "SUB",
+      "name": "Juanda International Airport",
+      "city": "Surabaya"
+    },
+    {
+      "code": "KNO",
+      "name": "Kualanamu International Airport",
+      "city": "Medan"
+    }
+  ]
+}
