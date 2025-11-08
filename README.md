@@ -272,7 +272,7 @@ ISC
 
 ## 👤 Author
 
-Senior SDET
+Luthfi Ferdian
 
 ---
 
