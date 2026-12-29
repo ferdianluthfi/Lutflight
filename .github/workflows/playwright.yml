@@ -11,7 +11,8 @@ jobs:
   test:
     name: Test on ${{ matrix.browser }}
     timeout-minutes: 60
-    runs-on: ubuntu-latest
+    # Playwright 1.56 does not support ubuntu-26.04, the current ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     strategy:
