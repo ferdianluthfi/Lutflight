@@ -235,7 +235,7 @@ Install the Playwright extension for VS Code for integrated debugging.
 4. **Wait Properly** - Use built-in waits, avoid hard waits
 5. **Parallel Safe** - Tests should be independent and parallel-safe
 6. **Clean Data** - Use unique test data to avoid conflicts
-7. **Error Handling** - Add appropriate try-catch for flaky elements
+7. **Error Handling** - Let errors fail the test; never swallow them in a try-catch
 8. **Screenshots** - Take screenshots for debugging
 9. **Assertions** - Use meaningful assertions with messages
 

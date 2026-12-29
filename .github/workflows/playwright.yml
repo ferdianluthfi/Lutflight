@@ -37,7 +37,6 @@ jobs:
       
       - name: Run Playwright tests
         run: npx playwright test --project=${{ matrix.browser }}
-        continue-on-error: true
       
       - name: Upload test results
         uses: actions/upload-artifact@v4

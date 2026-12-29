@@ -225,7 +225,7 @@ To adapt this framework to other websites:
 
 ## 📝 Notes
 
-- Tests are designed to handle gracefully when page elements differ from expected structure
+- Tests fail when the site is unreachable or page elements differ from the expected structure
 - The framework uses ES6 modules (`type: "module"` in package.json)
 - All tests include comprehensive logging via `logStep()` utility
 - Configuration supports both local development and CI/CD environments

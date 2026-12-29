@@ -43,32 +43,23 @@ test.describe('Luthflight - Flight Search Tests', () => {
     };
     
     logStep('Perform flight search');
-    try {
-      await homePage.searchFlight(searchData);
-      
-      logStep('Wait for search results or error page');
-      await page.waitForLoadState('domcontentloaded', { timeout: 10000 });
-      
-      logStep('Verify navigation occurred');
-      expect(page.url()).toBeTruthy();
-    } catch (error) {
-      // If elements don't exist, the test will gracefully handle it
-      logStep('Search form elements not found - this is expected if site structure is different');
-    }
+    await homePage.searchFlight(searchData);
+    
+    logStep('Wait for search results or error page');
+    await page.waitForLoadState('domcontentloaded', { timeout: 10000 });
+    
+    logStep('Verify navigation occurred');
+    expect(page.url()).toBeTruthy();
   });
 
   test('should validate search with empty fields', async ({ homePage, page }) => {
     logStep('Try to search with empty fields');
-    try {
-      await homePage.searchFlight({});
-      await page.waitForTimeout(1000);
-      
-      logStep('Check for validation messages or if form is still visible');
-      const formStillVisible = await homePage.isVisible(homePage.selectors.searchForm);
-      expect(formStillVisible).toBeTruthy();
-    } catch (error) {
-      logStep('Test handled gracefully - form structure may differ');
-    }
+    await homePage.searchFlight({});
+    await page.waitForTimeout(1000);
+    
+    logStep('Check for validation messages or if form is still visible');
+    const formStillVisible = await homePage.isVisible(homePage.selectors.searchForm);
+    expect(formStillVisible).toBeTruthy();
   });
 
   test('should search with valid date in future', async ({ homePage }) => {
@@ -81,11 +72,7 @@ test.describe('Luthflight - Flight Search Tests', () => {
     };
     
     logStep('Attempt flight search with future date');
-    try {
-      await homePage.searchFlight(searchData);
-      logStep('Search initiated successfully');
-    } catch (error) {
-      logStep('Search handled - form elements may not exist yet');
-    }
+    await homePage.searchFlight(searchData);
+    logStep('Search initiated successfully');
   });
 });
