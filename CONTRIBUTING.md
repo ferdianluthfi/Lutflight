@@ -47,7 +47,8 @@ Thank you for your interest in contributing! This document provides guidelines f
 - Place visual tests in `tests/visual/`
 - Use descriptive test names
 - Follow AAA pattern: Arrange, Act, Assert
-- Use `logStep()` for important test steps
+- Never catch an error just to log it; a test must fail when something breaks
+- For a confirmed site bug, add a test to `knownIssues.spec.js` and call `test.fail()` right before the final assertion
 
 ### Naming Conventions
 - Page objects: `PascalCase` (e.g., `HomePage.js`)

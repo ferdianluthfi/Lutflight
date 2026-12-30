@@ -1,78 +1,54 @@
 import { test, expect } from '../../fixtures/pageFixtures.js';
-import { sampleFlightData, getFutureDate } from '../../utils/testData.js';
-import { logStep } from '../../utils/helpers.js';
 
 test.describe('Luthflight - Flight Search Tests', () => {
   test.beforeEach(async ({ homePage }) => {
-    logStep('Navigate to home page');
     await homePage.goto();
   });
 
-  test('should display search form', async ({ homePage }) => {
-    logStep('Check if search form is visible');
-    const isFormVisible = await homePage.isVisible(homePage.selectors.searchForm);
-    
-    logStep('Verify search form is displayed');
-    expect(isFormVisible).toBeTruthy();
+  test('should suggest cities while typing', async ({ homePage }) => {
+    await homePage.originInput.fill('Jakar');
+    await expect(homePage.suggestions).toHaveCount(1);
+    await expect(homePage.suggestions).toContainText('JKT');
   });
 
-  test('should have all search input fields', async ({ homePage }) => {
-    logStep('Verify origin input exists');
-    const hasOriginInput = await homePage.isVisible(homePage.selectors.fromInput).catch(() => false);
-    
-    logStep('Verify destination input exists');
-    const hasDestinationInput = await homePage.isVisible(homePage.selectors.toInput).catch(() => false);
-    
-    logStep('Verify date input exists');
-    const hasDateInput = await homePage.isVisible(homePage.selectors.dateInput).catch(() => false);
-    
-    logStep('Verify search button exists');
-    const hasSearchButton = await homePage.isVisible(homePage.selectors.searchButton).catch(() => false);
-    
-    // At least some of the form elements should exist
-    const hasFormElements = hasOriginInput || hasDestinationInput || hasDateInput || hasSearchButton;
-    expect(hasFormElements).toBeTruthy();
+  test('should list flights for the chosen route', async ({ homePage, resultsPage, page }) => {
+    await homePage.searchFlight({ from: 'JKT', to: 'DPS', day: 15 });
+
+    await expect(page).toHaveURL(/\/search\?origin=JKT&destination=DPS&date=\d{4}-\d{2}-\d{2}$/);
+    await expect(resultsPage.heading).toContainText('Flights from JKT to DPS');
+    await expect(resultsPage.flights).toHaveCount(12);
   });
 
-  test('should be able to search for flights', async ({ homePage, page }) => {
-    logStep('Prepare search data');
-    const searchData = {
-      from: 'Jakarta',
-      to: 'Bali',
-      date: getFutureDate(7),
-    };
-    
-    logStep('Perform flight search');
-    await homePage.searchFlight(searchData);
-    
-    logStep('Wait for search results or error page');
-    await page.waitForLoadState('domcontentloaded', { timeout: 10000 });
-    
-    logStep('Verify navigation occurred');
-    expect(page.url()).toBeTruthy();
-  });
+  const invalidSearches = [
+    { title: 'empty fields', search: {}, error: 'Please select both origin and destination' },
+    { title: 'the same origin and destination', search: { from: 'JKT', to: 'JKT' }, error: 'Origin and destination cannot be the same' },
+    { title: 'no date', search: { from: 'JKT', to: 'DPS' }, error: 'Please select a travel date' },
+  ];
+  for (const { title, search, error } of invalidSearches) {
+    test(`should reject a search with ${title}`, async ({ homePage, page }) => {
+      await homePage.searchFlight(search);
+      await expect(homePage.errorMessage).toHaveText(error);
+      await expect(page).toHaveURL('/');
+    });
+  }
 
-  test('should validate search with empty fields', async ({ homePage, page }) => {
-    logStep('Try to search with empty fields');
-    await homePage.searchFlight({});
-    await page.waitForTimeout(1000);
-    
-    logStep('Check for validation messages or if form is still visible');
-    const formStillVisible = await homePage.isVisible(homePage.selectors.searchForm);
-    expect(formStillVisible).toBeTruthy();
-  });
+  test('should sort and filter results', async ({ homePage, resultsPage }) => {
+    await homePage.searchFlight({ from: 'JKT', to: 'SUB', day: 15 });
+    await expect(resultsPage.flights).toHaveCount(12);
 
-  test('should search with valid date in future', async ({ homePage }) => {
-    logStep('Prepare search with future date');
-    const futureDate = getFutureDate(30);
-    const searchData = {
-      from: 'Jakarta',
-      to: 'Surabaya',
-      date: futureDate,
-    };
-    
-    logStep('Attempt flight search with future date');
-    await homePage.searchFlight(searchData);
-    logStep('Search initiated successfully');
+    const cheapestFirst = await resultsPage.getPrices();
+    expect(cheapestFirst).toEqual([...cheapestFirst].sort((a, b) => a - b));
+
+    await resultsPage.sortSelect.selectOption('price-desc');
+    await expect.poll(() => resultsPage.getPrices()).toEqual([...cheapestFirst].reverse());
+
+    await resultsPage.toggleFilter('Citilux');
+    await expect(resultsPage.resultsCount).toContainText('3 flights found');
+    await expect(resultsPage.flights.filter({ hasText: 'Citilux' })).toHaveCount(3);
+
+    await resultsPage.toggleFilter('Citilux');
+    await resultsPage.maxPriceInput.fill('750000');
+    await expect(resultsPage.flights).toHaveCount(3);
+    expect(Math.max(...(await resultsPage.getPrices()))).toBeLessThanOrEqual(750000);
   });
 });

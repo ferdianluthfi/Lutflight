@@ -181,7 +181,7 @@ Reports include:
 ## Common Issues
 
 ### Tests fail because site is not accessible?
-The site `luthflight.luthfiferdian.com` needs to be accessible. Tests fail if it is not.
+The site `flight.luthfiferdian.com` needs to be accessible. Tests fail if it is not.
 
 ### Browsers not installed?
 ```bash

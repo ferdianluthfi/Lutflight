@@ -2,48 +2,30 @@
 
 ## 🎯 Project Overview
 
-This repository contains a **production-ready Playwright test automation framework** for **luthflight.luthfiferdian.com**, built following Senior SDET best practices.
+This repository contains a **production-ready Playwright test automation framework** for **flight.luthfiferdian.com**, built following Senior SDET best practices.
 
 ## 📦 What's Included
 
 ### 1. **Page Object Model Architecture**
 - `BasePage.js` - Foundation class with 15+ reusable methods
 - `HomePage.js` - Flight search and home page interactions
-- `LoginPage.js` - Authentication and user management
+- `SearchResultsPage.js` - Results list, sorting and filters
+- `BookingPage.js` - Passenger form and confirmation
+- `BookingsPage.js` - Active and past bookings
 
-### 2. **Comprehensive Test Suite (115 Tests)**
+### 2. **Test Suite (109 Test Runs)**
 
-#### E2E Tests (60 tests)
-- **Home Page Tests** (5 tests)
-  - Page loading validation
-  - Navigation visibility
-  - Logo display
-  - Responsive design (mobile/tablet)
-  
-- **Flight Search Tests** (5 tests)
-  - Search form validation
-  - Input field verification
-  - Search functionality
-  - Form validation
-  
-- **Authentication Tests** (5 tests)
-  - Login form display
-  - Invalid credentials handling
-  - Field validation
-  - Session management
+#### E2E Tests (17 tests)
+- **Home Page Tests** (4): page load, search form, desktop and mobile navigation
+- **Flight Search Tests** (6): city suggestions, results, form validation, sorting and filtering
+- **Booking Tests** (4): form validation, confirmation, completing and cancelling a booking
+- **Known Issues** (3): real bugs in the site, marked with `test.fail()` until they are fixed
 
-#### API Tests (25 tests)
-- Health check endpoints
-- HTTP headers validation
-- 404 error handling
-- CORS configuration
-- API response validation
+#### HTTP Tests (3 tests)
+- Main page, the script it loads, and 404 handling (the site has no backend API)
 
-#### Visual Regression Tests (30 tests)
-- Homepage screenshots
-- Mobile viewport snapshots
-- Tablet viewport snapshots
-- Cross-browser visual comparison
+#### Visual Regression Tests (3 tests)
+- Homepage at desktop, tablet and mobile sizes, on the three desktop browsers
 
 ### 3. **Multi-Browser Support**
 Tests run on **5 browser configurations**:
@@ -122,10 +104,10 @@ npm run codegen
 
 | Category | Count | Browsers | Total |
 |----------|-------|----------|-------|
-| E2E Tests | 15 | 5 | 75 |
-| API Tests | 5 | 5 | 25 |
-| Visual Tests | 3 | 5 | 15 |
-| **Total** | **23** | **5** | **115** |
+| E2E Tests | 17 | 5 | 85 |
+| HTTP Tests | 3 | 5 | 15 |
+| Visual Tests | 3 | 3 | 9 |
+| **Total** | **23** | **5** | **109** |
 
 ## 🏗️ Project Structure
 
@@ -139,13 +121,16 @@ Playwright/
 ├── 📁 pages/                    # Page Object Models
 │   ├── BasePage.js
 │   ├── HomePage.js
-│   └── LoginPage.js
+│   ├── SearchResultsPage.js
+│   ├── BookingPage.js
+│   └── BookingsPage.js
 │
 ├── 📁 tests/                    # Test Files
 │   ├── e2e/
 │   │   ├── home.spec.js
 │   │   ├── flightSearch.spec.js
-│   │   └── authentication.spec.js
+│   │   ├── booking.spec.js
+│   │   └── knownIssues.spec.js
 │   ├── api/
 │   │   └── api.spec.js
 │   └── visual/
@@ -184,8 +169,8 @@ Playwright/
 
 ### 🧪 Testing Best Practices
 - Independent, parallelizable tests
-- Descriptive test names and step logging
-- Graceful error handling
+- Descriptive test names
+- Errors always fail the test
 - Meaningful assertions
 - Screenshot/video capture on failure
 
@@ -210,7 +195,7 @@ The framework includes examples of:
 - ✅ Visual regression testing
 - ✅ Mobile viewport testing
 - ✅ Test data management
-- ✅ Error handling patterns
+- ✅ Tracking known bugs with `test.fail()`
 
 ## 🔧 Customization Points
 
@@ -227,12 +212,11 @@ To adapt this framework to other websites:
 
 - Tests fail when the site is unreachable or page elements differ from the expected structure
 - The framework uses ES6 modules (`type: "module"` in package.json)
-- All tests include comprehensive logging via `logStep()` utility
 - Configuration supports both local development and CI/CD environments
 
 ## 🎯 Success Metrics
 
-✅ **115 tests** configured and ready to run
+✅ **109 test runs** across all browsers
 ✅ **5 browser configurations** for comprehensive coverage
 ✅ **3 test types** (E2E, API, Visual)
 ✅ **Production-ready** CI/CD pipeline
