@@ -6,20 +6,19 @@ import { BasePage } from './BasePage.js';
 export class SearchResultsPage extends BasePage {
   constructor(page) {
     super(page);
-    this.heading = page.getByRole('heading', { name: /^Flights from/ });
-    this.flights = page.getByRole('article');
-    this.prices = page.locator('.price');
-    this.resultsCount = page.locator('.results-count');
+    this.heading = page.getByRole('heading', { level: 1 });
+    this.resultsCount = page.locator('#results-count');
+    this.flights = page.getByRole('region', { name: /flights? found/ }).getByRole('listitem');
+    this.prices = this.flights.locator('.price');
     this.sortSelect = page.getByLabel('Sort by');
-    this.maxPriceInput = page.getByLabel('Max price (Rp)');
+    // Small screens keep the filters in a dialog behind this button
+    this.filtersButton = page.getByRole('button', { name: 'Filters', exact: true });
+    this.maxPriceSlider = page.getByRole('slider');
   }
 
-  /**
-   * Toggle an airline, stops or cabin class filter
-   * @param {string} name - Filter text, e.g. "Citilux"
-   */
-  async toggleFilter(name) {
-    await this.page.locator('.chip').filter({ hasText: name }).click();
+  /** Make the filters reachable, on any viewport */
+  async openFilters() {
+    if (await this.filtersButton.isVisible()) await this.filtersButton.click();
   }
 
   /**
@@ -36,6 +35,6 @@ export class SearchResultsPage extends BasePage {
    * @param {number} index - Zero-based position
    */
   async bookFlight(index = 0) {
-    await this.flights.nth(index).getByRole('button', { name: 'Book' }).click();
+    await this.flights.nth(index).getByRole('button', { name: /^Book/ }).click();
   }
 }

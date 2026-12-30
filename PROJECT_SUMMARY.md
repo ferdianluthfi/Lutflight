@@ -11,15 +11,15 @@ This repository contains a **production-ready Playwright test automation framewo
 - `HomePage.js` - Flight search and home page interactions
 - `SearchResultsPage.js` - Results list, sorting and filters
 - `BookingPage.js` - Passenger form and confirmation
-- `BookingsPage.js` - Active and past bookings
+- `TripsPage.js` - Active bookings and history
 
-### 2. **Test Suite (109 Test Runs)**
+### 2. **Test Suite (119 Test Runs)**
 
-#### E2E Tests (17 tests)
+#### E2E Tests (19 tests)
 - **Home Page Tests** (4): page load, search form, desktop and mobile navigation
-- **Flight Search Tests** (6): city suggestions, results, form validation, sorting and filtering
-- **Booking Tests** (4): form validation, confirmation, completing and cancelling a booking
-- **Known Issues** (3): real bugs in the site, marked with `test.fail()` until they are fixed
+- **Flight Search Tests** (8): city suggestions, swapping cities, results, form validation, sorting and filtering
+- **Booking Tests** (6): form validation, confirmation, saved flight date, completing, cancelling and undo
+- **Known Issues** (1): a real bug in the site, marked with `test.fail()` until it is fixed
 
 #### HTTP Tests (3 tests)
 - Main page, the script it loads, and 404 handling (the site has no backend API)
@@ -104,10 +104,10 @@ npm run codegen
 
 | Category | Count | Browsers | Total |
 |----------|-------|----------|-------|
-| E2E Tests | 17 | 5 | 85 |
+| E2E Tests | 19 | 5 | 95 |
 | HTTP Tests | 3 | 5 | 15 |
 | Visual Tests | 3 | 3 | 9 |
-| **Total** | **23** | **5** | **109** |
+| **Total** | **25** | **5** | **119** |
 
 ## 🏗️ Project Structure
 
@@ -123,7 +123,7 @@ Playwright/
 │   ├── HomePage.js
 │   ├── SearchResultsPage.js
 │   ├── BookingPage.js
-│   └── BookingsPage.js
+│   └── TripsPage.js
 │
 ├── 📁 tests/                    # Test Files
 │   ├── e2e/
@@ -216,7 +216,7 @@ To adapt this framework to other websites:
 
 ## 🎯 Success Metrics
 
-✅ **109 test runs** across all browsers
+✅ **119 test runs** across all browsers
 ✅ **5 browser configurations** for comprehensive coverage
 ✅ **3 test types** (E2E, API, Visual)
 ✅ **Production-ready** CI/CD pipeline

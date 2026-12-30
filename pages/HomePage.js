@@ -7,15 +7,15 @@ export class HomePage extends BasePage {
   constructor(page) {
     super(page);
     this.heading = page.getByRole('heading', { level: 1 });
-    this.logo = page.getByAltText('Luthflight logo');
-    this.navigation = page.getByRole('navigation');
-    this.menuButton = page.getByRole('button', { name: 'Toggle menu' });
-    this.originInput = page.getByPlaceholder('Type city or code (e.g., Jakarta or JKT)');
-    this.destinationInput = page.getByPlaceholder('Type city or code (e.g., Bali or DPS)');
-    this.dateInput = page.getByPlaceholder('Select departure date');
-    this.searchButton = page.getByRole('button', { name: 'Search Flights' });
-    this.errorMessage = page.locator('.error-message');
-    this.suggestions = page.locator('.menu-item');
+    this.navigation = page.getByRole('navigation', { name: 'Main' });
+    this.originInput = page.getByRole('combobox', { name: 'Origin' });
+    this.destinationInput = page.getByRole('combobox', { name: 'Destination' });
+    this.dateButton = page.getByRole('button', { name: /^Date/ });
+    this.calendar = page.getByRole('dialog', { name: 'Choose date' });
+    this.searchButton = page.getByRole('button', { name: 'Search flights' });
+    this.swapButton = page.getByRole('button', { name: 'Swap origin and destination' });
+    this.errorMessage = page.getByRole('alert');
+    this.suggestions = page.getByRole('option');
   }
 
   async goto() {
@@ -29,7 +29,7 @@ export class HomePage extends BasePage {
    */
   async selectCity(input, code) {
     await input.fill(code);
-    await this.suggestions.filter({ hasText: code }).first().click();
+    await this.suggestions.filter({ hasText: code }).click();
   }
 
   /**
@@ -37,22 +37,31 @@ export class HomePage extends BasePage {
    * @param {number} day - Day of the month
    */
   async selectDayNextMonth(day) {
-    await this.dateInput.click();
-    await this.page.locator('.calendar-header .nav-button').last().click();
-    await this.page.locator('.calendar-body').getByRole('button', { name: String(day), exact: true }).click();
+    await this.dateButton.click();
+    await this.calendar.getByRole('button', { name: 'Next month' }).click();
+    // Days are labelled in full, e.g. "Friday, 15 January 2027"
+    await this.calendar.getByRole('button', { name: new RegExp(`, ${day} `) }).click();
   }
 
   /**
    * Fill in the search form and submit it. Omitted fields are left empty.
+   * The date goes first: without one, choosing the destination opens the
+   * calendar by itself.
    * @param {Object} search - Search parameters
    * @param {string} [search.from] - Origin airport code
    * @param {string} [search.to] - Destination airport code
    * @param {number} [search.day] - Departure day, next month
    */
   async searchFlight({ from, to, day } = {}) {
+    if (day) await this.selectDayNextMonth(day);
     if (from) await this.selectCity(this.originInput, from);
     if (to) await this.selectCity(this.destinationInput, to);
-    if (day) await this.selectDayNextMonth(day);
+    if (from && to && !day) {
+      // Close the calendar that just opened, because it covers the button on phones
+      await this.calendar.waitFor();
+      await this.page.keyboard.press('Escape');
+      await this.calendar.waitFor({ state: 'hidden' });
+    }
     await this.searchButton.click();
   }
 }

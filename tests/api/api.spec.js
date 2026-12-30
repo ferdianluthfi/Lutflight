@@ -8,7 +8,7 @@ test.describe('Luthflight - HTTP Tests', () => {
     const response = await request.get('/');
     await expect(response).toBeOK();
     expect(response.headers()['content-type']).toContain('text/html');
-    expect(await response.text()).toContain('<title>Luthflight</title>');
+    expect(await response.text()).toMatch(/<title>[^<]*Luthflight[^<]*<\/title>/);
   });
 
   test('should serve the script the main page loads', async ({ request }) => {

@@ -23,7 +23,7 @@ Playwright/
 │   ├── HomePage.js        # Home page and search form
 │   ├── SearchResultsPage.js
 │   ├── BookingPage.js
-│   └── BookingsPage.js    # Active and past bookings
+│   └── TripsPage.js       # Active bookings and history
 ├── tests/                 # Test files
 │   ├── e2e/              # End-to-end tests
 │   │   ├── home.spec.js
@@ -150,11 +150,11 @@ The home page and its search form:
 - `selectCity(input, code)` - Pick a city suggestion
 
 ### SearchResultsPage
-- `getPrices()`, `toggleFilter(name)`, `bookFlight(index)`
+- `openFilters()`, `getPrices()`, `bookFlight(index)`
 
-### BookingPage and BookingsPage
+### BookingPage and TripsPage
 - `confirmBooking({ name, email })` - Fill in passenger details and confirm
-- `completeBooking()`, `cancelBooking()`, `openHistory()` - Manage saved bookings
+- `completeButton`, `cancelButton`, `undoButton`, `historyLink` - Manage saved bookings
 
 ## 🔧 Utilities
 

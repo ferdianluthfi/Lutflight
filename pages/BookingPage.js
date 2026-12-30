@@ -6,13 +6,14 @@ import { BasePage } from './BasePage.js';
 export class BookingPage extends BasePage {
   constructor(page) {
     super(page);
-    this.heading = page.getByRole('heading', { name: 'Complete Your Booking' });
-    this.nameInput = page.getByPlaceholder('Enter your full name');
-    this.emailInput = page.getByPlaceholder('your.email@example.com');
-    this.confirmButton = page.getByRole('button', { name: 'Confirm Booking' });
-    this.validationError = page.locator('.validation-error');
-    this.confirmation = page.locator('.success-modal');
-    this.viewBookingsButton = page.getByRole('button', { name: 'View Active Bookings' });
+    this.heading = page.getByRole('heading', { name: 'Complete your booking' });
+    this.nameInput = page.getByRole('textbox', { name: 'Full name' });
+    this.emailInput = page.getByRole('textbox', { name: 'Email address' });
+    this.confirmButton = page.getByRole('button', { name: 'Confirm booking' });
+    this.nameError = page.getByText('Please enter a valid name');
+    this.emailError = page.getByText('Please enter a valid email address');
+    this.confirmationHeading = page.getByRole('heading', { name: 'Booking confirmed' });
+    this.viewBookingsLink = page.getByRole('link', { name: 'View active bookings' });
   }
 
   /**

@@ -11,40 +11,57 @@ test.describe('Luthflight - Booking Tests', () => {
   });
 
   test('should require name and email', async ({ bookingPage }) => {
-    await expect(bookingPage.confirmButton).toBeDisabled();
+    await bookingPage.confirmButton.click();
+    await expect(bookingPage.nameError).toBeVisible();
+    await expect(bookingPage.emailError).toBeVisible();
+    await expect(bookingPage.confirmationHeading).toBeHidden();
   });
 
   test('should reject an invalid email', async ({ bookingPage }) => {
     await bookingPage.confirmBooking({ name: 'Test User', email: 'not-an-email' });
-    await expect(bookingPage.validationError).toHaveText('Please enter a valid email address');
-    await expect(bookingPage.confirmation).toBeHidden();
+    await expect(bookingPage.emailError).toBeVisible();
+    await expect(bookingPage.nameError).toBeHidden();
+    await expect(bookingPage.confirmationHeading).toBeHidden();
   });
 
-  test('should confirm a booking and move it to history when completed', async ({ bookingPage, bookingsPage }) => {
+  test('should save a booking with the flight date', async ({ bookingPage, tripsPage, page }) => {
+    const flightDate = new Date(`${new URL(page.url()).searchParams.get('date')}T00:00:00Z`);
+    const month = flightDate.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
     const email = generateRandomEmail();
+
     await bookingPage.confirmBooking({ name: 'Test User', email });
-    await expect(bookingPage.confirmation).toContainText('Booking Confirmed!');
-    await expect(bookingPage.confirmation).toContainText(email);
-    await expect(bookingPage.confirmation).toContainText('JKT → DPS');
+    await expect(bookingPage.confirmationHeading).toBeVisible();
+    await expect(page.getByRole('main')).toContainText(email);
 
-    await bookingPage.viewBookingsButton.click();
-    await expect(bookingsPage.bookings).toHaveCount(1);
-    await expect(bookingsPage.bookings).toContainText('JKT → DPS');
-
-    await bookingsPage.completeBooking();
-    await expect(bookingsPage.bookings).toHaveCount(0);
-
-    await bookingsPage.openHistory();
-    await expect(bookingsPage.bookings).toContainText('Status: completed');
+    await bookingPage.viewBookingsLink.click();
+    await expect(tripsPage.trips).toHaveCount(1);
+    await expect(tripsPage.trips).toContainText('Jakarta to Denpasar (Bali)');
+    await expect(tripsPage.trips).toContainText(new RegExp(`15\\s*${month}`));
   });
 
-  test('should move a cancelled booking to history', async ({ bookingPage, bookingsPage }) => {
-    await bookingPage.confirmBooking({ name: 'Test User', email: generateRandomEmail() });
-    await bookingPage.viewBookingsButton.click();
-    await bookingsPage.cancelBooking();
-    await expect(bookingsPage.bookings).toHaveCount(0);
+  for (const { action, button, status } of [
+    { action: 'completed', button: 'completeButton', status: 'Completed' },
+    { action: 'cancelled', button: 'cancelButton', status: 'Cancelled' },
+  ]) {
+    test(`should move a ${action} booking to history`, async ({ bookingPage, tripsPage }) => {
+      await bookingPage.confirmBooking({ name: 'Test User', email: generateRandomEmail() });
+      await bookingPage.viewBookingsLink.click();
+      await tripsPage[button].click();
+      await expect(tripsPage.trips).toHaveCount(0);
 
-    await bookingsPage.openHistory();
-    await expect(bookingsPage.bookings).toContainText('Status: cancelled');
+      await tripsPage.historyLink.click();
+      await expect(tripsPage.trips).toHaveCount(1);
+      await expect(tripsPage.trips).toContainText(status);
+    });
+  }
+
+  test('should restore a cancelled booking with Undo', async ({ bookingPage, tripsPage }) => {
+    await bookingPage.confirmBooking({ name: 'Test User', email: generateRandomEmail() });
+    await bookingPage.viewBookingsLink.click();
+    await tripsPage.cancelButton.click();
+    await expect(tripsPage.trips).toHaveCount(0);
+
+    await tripsPage.undoButton.click();
+    await expect(tripsPage.trips).toHaveCount(1);
   });
 });
