@@ -39,8 +39,8 @@ export class HomePage extends BasePage {
   async selectDayNextMonth(day) {
     await this.dateButton.click();
     await this.calendar.getByRole('button', { name: 'Next month' }).click();
-    // Days are labelled in full, e.g. "Friday, 15 January 2027"
-    await this.calendar.getByRole('button', { name: new RegExp(`, ${day} `) }).click();
+    // Match the visible number: the full date label varies between browser versions
+    await this.calendar.getByRole('button').filter({ hasText: new RegExp(`^${day}$`) }).click();
   }
 
   /**
