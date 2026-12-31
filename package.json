@@ -17,7 +17,7 @@
     "test:api": "playwright test tests/api",
     "test:visual": "playwright test tests/visual",
     "report": "playwright show-report",
-    "codegen": "playwright codegen https://luthflight.luthfiferdian.com",
+    "codegen": "playwright codegen https://flight.luthfiferdian.com",
     "install:browsers": "playwright install"
   },
   "keywords": [

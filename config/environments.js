@@ -5,18 +5,18 @@
 
 export const environments = {
   production: {
-    baseUrl: 'https://luthflight.luthfiferdian.com',
-    apiUrl: 'https://luthflight.luthfiferdian.com/api',
+    baseUrl: 'https://flight.luthfiferdian.com',
+    apiUrl: 'https://flight.luthfiferdian.com/api',
     timeout: 30000,
   },
   staging: {
-    baseUrl: 'https://staging.luthflight.luthfiferdian.com',
-    apiUrl: 'https://staging.luthflight.luthfiferdian.com/api',
+    baseUrl: 'https://staging.flight.luthfiferdian.com',
+    apiUrl: 'https://staging.flight.luthfiferdian.com/api',
     timeout: 30000,
   },
   development: {
-    baseUrl: 'https://dev.luthflight.luthfiferdian.com',
-    apiUrl: 'https://dev.luthflight.luthfiferdian.com/api',
+    baseUrl: 'https://dev.flight.luthfiferdian.com',
+    apiUrl: 'https://dev.flight.luthfiferdian.com/api',
     timeout: 30000,
   },
   local: {

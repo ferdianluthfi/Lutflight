@@ -1,33 +1,20 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/pageFixtures.js';
 
+// Baselines are generated on the CI runner image (see README.md). They differ
+// between operating systems, so other platforms need their own.
 test.describe('Luthflight - Visual Regression Tests', () => {
-  test('should match homepage visual snapshot', async ({ page }) => {
-    await page.goto('/');
-    await page.waitForLoadState('domcontentloaded');
-    
-    // Take a screenshot for visual comparison
-    await expect(page).toHaveScreenshot('homepage.png', {
-      maxDiffPixels: 100,
-    });
-  });
+  const viewports = {
+    homepage: { width: 1280, height: 720 },
+    'homepage-mobile': { width: 375, height: 667 },
+    'homepage-tablet': { width: 768, height: 1024 },
+  };
 
-  test('should match mobile homepage visual snapshot', async ({ page }) => {
-    await page.setViewportSize({ width: 375, height: 667 });
-    await page.goto('/');
-    await page.waitForLoadState('domcontentloaded');
-    
-    await expect(page).toHaveScreenshot('homepage-mobile.png', {
-      maxDiffPixels: 100,
+  for (const [name, viewport] of Object.entries(viewports)) {
+    test(`should match ${name} snapshot`, async ({ homePage, page }) => {
+      await page.setViewportSize(viewport);
+      await homePage.goto();
+      await expect(homePage.heading).toBeVisible();
+      await expect(page).toHaveScreenshot(`${name}.png`, { maxDiffPixels: 100 });
     });
-  });
-
-  test('should match tablet homepage visual snapshot', async ({ page }) => {
-    await page.setViewportSize({ width: 768, height: 1024 });
-    await page.goto('/');
-    await page.waitForLoadState('domcontentloaded');
-    
-    await expect(page).toHaveScreenshot('homepage-tablet.png', {
-      maxDiffPixels: 100,
-    });
-  });
+  }
 });

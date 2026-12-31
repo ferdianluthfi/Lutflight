@@ -1,6 +1,6 @@
 # Playwright Automation Framework
 
-Professional Playwright test automation framework for **luthflight.luthfiferdian.com**
+Professional Playwright test automation framework for **flight.luthfiferdian.com**
 
 ## 🚀 Features
 
@@ -20,11 +20,16 @@ Professional Playwright test automation framework for **luthflight.luthfiferdian
 Playwright/
 ├── pages/                  # Page Object Models
 │   ├── BasePage.js        # Base page with common methods
-│   └── HomePage.js        # Home page object
+│   ├── HomePage.js        # Home page and search form
+│   ├── SearchResultsPage.js
+│   ├── BookingPage.js
+│   └── TripsPage.js       # Active bookings and history
 ├── tests/                 # Test files
 │   ├── e2e/              # End-to-end tests
 │   │   ├── home.spec.js
-│   │   └── flightSearch.spec.js
+│   │   ├── flightSearch.spec.js
+│   │   ├── booking.spec.js
+│   │   └── knownIssues.spec.js  # Site bugs, marked with test.fail()
 │   ├── api/              # API tests
 │   │   └── api.spec.js
 │   └── visual/           # Visual regression tests
@@ -118,7 +123,7 @@ npm run report
 
 Configuration is managed in `playwright.config.js`:
 
-- **Base URL**: https://luthflight.luthfiferdian.com
+- **Base URL**: https://flight.luthfiferdian.com
 - **Timeout**: 30s navigation, 15s actions
 - **Retries**: 2 on CI, 0 locally
 - **Reporters**: HTML, List, JSON
@@ -139,12 +144,17 @@ Common methods available in all page objects:
 - `takeScreenshot(name)` - Capture screenshot
 
 ### HomePage
-Methods for interacting with the home page:
+The home page and its search form:
 - `goto()` - Navigate to home page
-- `searchFlight(data)` - Search for flights
-- `isLoaded()` - Check if page loaded
-- `getHeading()` - Get page heading
-- `isNavigationVisible()` - Check navigation
+- `searchFlight({ from, to, day })` - Search by airport code and day of next month
+- `selectCity(input, code)` - Pick a city suggestion
+
+### SearchResultsPage
+- `openFilters()`, `getPrices()`, `bookFlight(index)`
+
+### BookingPage and TripsPage
+- `confirmBooking({ name, email })` - Fill in passenger details and confirm
+- `completeButton`, `cancelButton`, `undoButton`, `historyLink` - Manage saved bookings
 
 ## 🔧 Utilities
 
@@ -235,7 +245,7 @@ Install the Playwright extension for VS Code for integrated debugging.
 4. **Wait Properly** - Use built-in waits, avoid hard waits
 5. **Parallel Safe** - Tests should be independent and parallel-safe
 6. **Clean Data** - Use unique test data to avoid conflicts
-7. **Error Handling** - Add appropriate try-catch for flaky elements
+7. **Error Handling** - Let errors fail the test; never swallow them in a try-catch
 8. **Screenshots** - Take screenshots for debugging
 9. **Assertions** - Use meaningful assertions with messages
 
@@ -245,7 +255,7 @@ Install the Playwright extension for VS Code for integrated debugging.
 Create reusable test contexts in `fixtures/pageFixtures.js`
 
 ### Visual Testing
-Compare screenshots across test runs to catch visual regressions
+Compare screenshots across test runs to catch visual regressions. The committed baselines come from the CI runner (Ubuntu 24.04). To compare on another system, first create local ones with `npm run test:visual -- --update-snapshots` and don't commit them.
 
 ### API Testing
 Test backend APIs directly with Playwright's request context
